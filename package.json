@@ -1,0 +1,14 @@
+{
+  "name": "ticket-desk",
+  "private": true,
+  "scripts": {
+    "setup": "uv sync --locked --project backend && npm --prefix frontend ci",
+    "start": "npm run setup && npm run dev",
+    "dev": "node scripts/dev.mjs",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "uv run --locked --project backend pytest backend/tests",
+    "test:frontend": "npm --prefix frontend test",
+    "check": "npm run test && npm --prefix frontend run build"
+  },
+  "engines": { "node": ">=22.12" }
+}
